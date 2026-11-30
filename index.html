@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lamsa Design | دعوات زفاف وتفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --primary: #8b5e3c;
+      --primary-dark: #684327;
+      --gold: #c6a15b;
+      --gold-light: #f3e8d2;
+      --text: #2a211b;
+      --muted: #75685f;
+      --border: #e6ddd1;
+      --success: #2d7a4f;
+      --danger: #b83b3b;
+      --shadow: 0 12px 35px rgba(42, 33, 27, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 94, 60, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b38b2d);
+      color: #fff;
+    }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: #1ea952; color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    .req-star { color: var(--danger); font-weight: 800; margin-right: 2px; }
+    .opt-tag { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-right: 4px; }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero {
+      padding: 55px 5% 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--primary-dark);
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 660px;
+      margin: 0 auto 24px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    .section { padding: 38px 5%; max-width: 1240px; margin: 0 auto; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .section-title h2 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--primary-dark);
+    }
+    .section-title p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Steps Strip */
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+    }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+    .price-amount {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 10px 0;
+    }
+    .price-amount span { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+    .price-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.92rem;
+    }
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* Templates Gallery */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 20px;
+    }
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .tpl-card:hover { transform: translateY(-4px); }
+    .tpl-thumb {
+      height: 215px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .tpl-tier-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.92);
+      color: var(--primary-dark);
+    }
+    .tpl-motion-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.62);
+      color: #fff;
+    }
+    .tpl-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .tpl-info h4 { font-size: 1rem; color: var(--text); }
+    .tpl-info p { font-size: 0.8rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .faq-item summary {
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-item p {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Studio Layout */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-box h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      transition: 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.12);
+    }
+
+    /* Vodafone Cash Box */
+    .voda-box {
+      background: #fff5f5;
+      border: 1.5px solid #e60000;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .voda-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .voda-title {
+      color: #c90000;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .voda-number {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #111;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px dashed #e60000;
+      display: inline-block;
+      margin: 6px 0;
+    }
+
+    /* Phone Live Preview Frame */
+    .preview-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 375px;
+      margin: 0 auto;
+      border: 10px solid #26201c;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.16);
+      position: relative;
+      min-height: 630px;
+    }
+
+    /* Interactive Invitation Card Styling */
+    .invite-stage {
+      min-height: 630px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 20px;
+      text-align: center;
+      transition: 0.4s ease;
+    }
+    .invite-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+    .invite-subtitle {
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .invite-names {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: 2.15rem;
+      line-height: 1.4;
+      margin: 10px 0;
+    }
+    .invite-amp {
+      display: block;
+      font-size: 1.4rem;
+      margin: 2px 0;
+    }
+    .invite-greeting {
+      font-size: 0.9rem;
+      max-width: 310px;
+      margin: 8px auto 14px;
+      line-height: 1.75;
+    }
+    .selected-design-bar {
+      background: #fffdf9;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .selected-design-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .selected-design-name {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+    .selected-design-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .selected-design-btns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .invite-details-box {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 10px 0;
+      color: #222;
+    }
+    .invite-detail-row {
+      font-size: 0.88rem;
+      margin: 5px 0;
+      font-weight: 600;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .cd-item {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 7px 4px;
+      color: #222;
+    }
+    .cd-num { font-weight: 800; font-size: 1.05rem; display: block; }
+    .cd-lbl { font-size: 0.68rem; color: #555; }
+
+    /* ==================== CINEMATIC ANIMATIONS ==================== */
+    .motion-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .motion-overlay.opened {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.08);
+    }
+
+    /* 1. Envelope Flap & Wax Seal */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      opacity: 0.18;
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+    }
+    .motion-overlay.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* 2. Theater Curtains / Royal Doors */
+    .door-left, .door-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+    .door-left { left: 0; border-right: 1px solid rgba(255,255,255,0.25); }
+    .door-right { right: 0; border-left: 1px solid rgba(255,255,255,0.25); }
+    .motion-overlay.opened .door-left { transform: translateX(-100%); }
+    .motion-overlay.opened .door-right { transform: translateX(100%); }
+
+    /* 3. Wax Seal */
+    .wax-seal {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35), inset 0 0 14px rgba(255,255,255,0.45);
+      cursor: pointer;
+      border: 3px solid rgba(255,255,255,0.55);
+      animation: pulseSeal 2s infinite;
+      margin: 16px 0;
+    }
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* 4. Light Touch / Shimmer */
+    .light-orb {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,245,210,0.95) 0%, rgba(217,181,108,0.35) 55%, transparent 75%);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      animation: glowOrb 2.4s infinite ease-in-out;
+      margin: 14px 0;
+    }
+    @keyframes glowOrb {
+      0%, 100% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    /* 5. Scratch Foil Card */
+    .scratch-foil {
+      background: repeating-linear-gradient(45deg, #d8be7d, #d8be7d 10px, #c4a459 10px, #c4a459 20px);
+      color: #3d2b08;
+      padding: 16px 26px;
+      border-radius: 16px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+      cursor: pointer;
+      border: 2px dashed rgba(255,255,255,0.75);
+      margin: 16px 0;
+    }
+
+    /* Fullscreen Guest Invitation View */
+    .guest-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      background: #efeae2;
+    }
+    .guest-card-container {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.18);
+      background: #fff;
+      position: relative;
+    }
+    /* Floating WhatsApp Button */
+    .wa-float-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1ea952;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(30, 169, 82, 0.38);
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(30, 169, 82, 0.48);
+    }
+    @media (max-width: 480px) {
+      .wa-float-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 11px 15px;
+        font-size: 0.84rem;
+      }
+    }
+
+    .music-float-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 90;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary-dark);
+      color: #fff;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 490px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .code-highlight {
+      background: var(--gold-light);
+      border: 1.5px dashed var(--primary);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary-dark);
+      margin: 10px 0;
+      letter-spacing: 1px;
+    }
+
+    /* Admin Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th { background: #f5efe6; color: var(--primary-dark); }
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .status-active { background: #e3f5ea; color: var(--success); }
+    .status-pending { background: #fff3db; color: #a86b00; }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 28px 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-logo">L</div>
+      <span class="brand-name">Lamsa Design</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline btn-sm" onclick="switchView('home')">القوالب (26)</button>
+      <button class="btn btn-primary btn-sm" onclick="switchView('studio')">صمّمي دعوتك الآن</button>
+      <button class="btn btn-whatsapp btn-sm" onclick="contactAdminForCustomDesign('')">اطلبي على واتساب 💬</button>
+      <button class="btn btn-outline btn-sm" onclick="openBrideManageModal()">إدارة دعوتي (كود الدعوة)</button>
+      <button class="btn btn-outline btn-sm" onclick="openAdminModal()">لوحة الإدارة</button>
+    </div>
+  </nav>
+
+  <!-- ==================== VIEW 1: HOME ==================== -->
+  <div id="view-home" class="view active">
+    <header class="hero">
+      <span class="badge">✨ حكايتكم تستاهل بداية جميلة · Lamsa Design</span>
+      <h1>صمّمي دعوة فرحك بنفسك في دقائق</h1>
+      <p>نفس الـ 26 تصميماً التفاعلياً بالحركات السينمائية (ظرف بختم شمعي، أبواب ملكية، كشط تفاعلي، ولمسة نور) مع الموسيقى وتأكيد الحضور.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="switchView('studio')">صمّمي دعوتك الآن ✨</button>
+        <button class="btn btn-whatsapp" onclick="contactAdminForCustomDesign('')">اطلبي ننفذها لكِ (واتساب) 💬</button>
+        <button class="btn btn-outline" onclick="document.getElementById('templatesSection').scrollIntoView({behavior:'smooth'})">استعراض الـ 26 تصميم</button>
+      </div>
+    </header>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="section-title">
+        <h2>إزاي تصممي دعوتك؟</h2>
+        <p>بخطوات بسيطة وسريعة، تصميمك الجاهز بين إيديكي</p>
+      </div>
+      <div class="steps-strip">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>اختاري التصميم</h4>
+          <p style="font-size:0.88rem; color:var(--muted);">من 26 تصميم (21 فاخر + 5 أساسي)، وتقدري تجرّبي حركة فتح أي دعوة قبل ما تختاري.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>أضيفي تفاصيل مناسبتك</h4>
+          <p style="font-size:0.88rem; color:var(--muted);">الأسامي، كلمة الدعوة، الميعاد، المكان، والموسيقى وشوفي المعاينة بتتغير قدامك.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>حوّلي فودافون كاش واستلمي الكود</h4>
+          <p style="font-size:0.88rem; color:var(--muted);">حوّلي على فودافون كاش 01095777342 وارفعي الإيصال، وتاخدي كود الدعوة واللينك فوراً.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="section">
+      <div class="section-title">
+        <h2>باقات التصميم</h2>
+        <p>السعر مرة واحدة، ولعدد ضيوف مفتوح — الدفع فودافون كاش فقط</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>أساسي · Basic</h3>
+          <div class="price-amount">120 <span>ج.م</span></div>
+          <ul class="price-list">
+            <li>5 تصاميم أنيقة بأساميكم وكلمة الدعوة</li>
+            <li>عدّاد تنازلي + موقع القاعة على الخريطة</li>
+            <li>تأكيد حضور (RSVP) عبر واتساب وداخل الدعوة</li>
+            <li>تعدّلي بنفسك بكود الدعوة لحد يوم الفرح</li>
+          </ul>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-outline" style="width:100%" onclick="selectTierAndGo('basic')">شوفي التصاميم الأساسية (5)</button>
+            <button class="btn btn-whatsapp btn-sm" style="width:100%" onclick="contactAdminForCustomDesign('الباقة الأساسية - 120 ج.م')">اطلبي ننفذها لكِ واتساب 💬</button>
+          </div>
+        </div>
+
+        <div class="price-card featured">
+          <span class="popular-tag">الأكثر طلباً</span>
+          <h3>فاخر · Premium</h3>
+          <div class="price-amount">160 <span>ج.م</span></div>
+          <ul class="price-list">
+            <li>فتح جميع الـ 26 تصميم (21 فاخر + 5 أساسي)</li>
+            <li>حركات فتح سينمائية (ظرف بختم شمعي، أبواب، كشط، لمسة نور)</li>
+            <li>موسيقى جاهزة من المكتبة أو رفع أغنيتكم الخاصة MP3</li>
+            <li>تأكيد حضور واتساب + كود دعوة للتعديل والمتابعة</li>
+          </ul>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" style="width:100%" onclick="selectTierAndGo('premium')">شوفي التصاميم الفاخرة (21)</button>
+            <button class="btn btn-whatsapp btn-sm" style="width:100%" onclick="contactAdminForCustomDesign('الباقة الفاخرة - 160 ج.م')">اطلبي ننفذها لكِ واتساب 💬</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 26 Templates Gallery -->
+    <section class="section" id="templatesSection">
+      <div class="section-title">
+        <h2>تصاميم Lamsa Design (26 تصميماً)</h2>
+        <p>افتحي أي دعوة وجرّبيها بنفسك بحركتها الكاملة قبل الطلب</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterTemplates('all', this)">الكل (26)</button>
+        <button class="filter-btn" onclick="filterTemplates('premium', this)">فاخر (21)</button>
+        <button class="filter-btn" onclick="filterTemplates('basic', this)">أساسي (5)</button>
+      </div>
+
+      <div class="templates-grid" id="templatesGrid"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="section-title">
+        <h2>الأسئلة الشائعة</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>إزاي أطلب دعوتي من Lamsa Design؟</summary>
+          <p>اختاري التصميم من الاستوديو، واكتبي الخانات الإجبارية والاختيارية وشوفي المعاينة قدامك. بعد كده اكتبي رقم موبايلك، وحوّلي قيمة الباقة على فودافون كاش 01095777342، وارفعي صورة التحويل وهتظهر لك كلمة/كود الدعوة فوراً.</p>
+        </details>
+        <details class="faq-item">
+          <summary>أقدر أعدّل الدعوة بعد الطلب؟</summary>
+          <p>أيوه. بكود الدعوة تقدري تدخلي من «إدارة دعوتي» وتعدّلي أي تفصيلة في أي وقت لحد يوم الفرح، واللينك اللي بعتيه لضيوفك بيفضل زي ما هو.</p>
+        </details>
+        <details class="faq-item">
+          <summary>تأكيد الحضور بيشتغل إزاي مع الضيوف؟</summary>
+          <p>الضيف بيختار «سأحضر» أو «ربما» أو «أعتذر» ويكتب اسمه وعدد الأفراد والملاحظة، وبيقدر يبعت تأكيده مباشرة على واتساب العروسين أو يسجّله داخل الدعوة.</p>
+        </details>
+        <details class="faq-item">
+          <summary>ينفع أختار موسيقى جاهزة أو أرفع أغنية من عندي؟</summary>
+          <p>أيوه في الباقة الفاخرة (160 ج.م) تقدري تختاري من المقطوعات الجاهزة أو ترفعي أغنية MP3 خاصة من موبايلك أو جهازك.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      © 2026 Lamsa Design · الدفع فودافون كاش: 01095777342 · واتساب الطلبات والاستفسارات: <a href="https://wa.me/201060692738" target="_blank" style="color:var(--primary-dark); font-weight:700;">01060692738</a>
+    </footer>
+  </div>
+
+  <!-- ==================== VIEW 2: STUDIO ==================== -->
+  <div id="view-studio" class="view">
+    <section class="section">
+      <div class="section-title">
+        <h2 id="studioTitle">استوديو تصميم الدعوة</h2>
+        <p>الخانات بعلامة <span class="req-star">*</span> إجبارية — والخانات المكتوب جنبها (اختياري) تقدري تسيبيها فاضية أو تملّيها براحتك</p>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="contactAdminForCustomDesign('')">حابة ننفذ لكِ الدعوة بالكامل؟ تواصلي واتساب 01060692738 💬</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Form Column -->
+        <div>
+          <div class="card-box">
+            <h3>1. اختيار الباقة والتصميم</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>الباقة <span class="req-star">*</span></label>
+                <select id="inpTier" class="form-control" onchange="onTierChange()">
+                  <option value="premium">فاخر · Premium — 160 ج.م (كل الـ 26 تصميم + موسيقى + حركات)</option>
+                  <option value="basic">أساسي · Basic — 120 ج.م (5 تصاميم أساسية)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>التصميم <span class="req-star">*</span></label>
+                <select id="inpTemplate" class="form-control" onchange="updatePreview()"></select>
+              </div>
+            </div>
+
+            <div class="selected-design-bar" id="selectedDesignBar">
+              <div class="selected-design-head">
+                <div>
+                  <span style="font-size:0.82rem; color:var(--muted);">التصميم المختار حالياً:</span>
+                  <span class="selected-design-name" id="selectedDesignLabel">—</span>
+                </div>
+                <span class="badge" id="selectedDesignBadge" style="margin:0; font-size:0.75rem;"></span>
+              </div>
+              <p style="font-size:0.82rem; color:var(--muted); margin:0;">
+                اختاري طريقتك: كمّلي البيانات بنفسك تحت، أو ابعتي لنا اسم التصميم على واتساب علشان نساعدك وننفذه معاكِ خطوة بخطوة:
+              </p>
+              <div class="selected-design-btns">
+                <button type="button" class="btn btn-primary btn-sm" onclick="focusStudioDetails()">كمّلي واعملي لنفسك تحت ⬇️</button>
+                <button type="button" class="btn btn-whatsapp btn-sm" id="btnSendSelectedDesignWa" onclick="sendSelectedTemplateToWhatsapp()">تواصلي واتساب علشان نساعدك في التصميم 💬</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3>2. تفاصيل المناسبة وكلمة الدعوة</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>نوع المناسبة <span class="req-star">*</span></label>
+                <select id="inpEventType" class="form-control" onchange="updatePreview()">
+                  <option value="حفل زفاف">حفل زفاف</option>
+                  <option value="حفل خطوبة">حفل خطوبة</option>
+                  <option value="عقد قران">عقد قران</option>
+                  <option value="ليلة حنة">ليلة حنة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>كلمة / عنوان الدعوة <span class="opt-tag">(اختياري)</span></label>
+                <input type="text" id="inpInvitationWord" class="form-control" value="يسعدنا دعوتكم لمشاركتنا فرحتنا" oninput="updatePreview()" placeholder="مثال: تتشرف عائلتا... بدعوتكم" />
+              </div>
+              <div class="form-group">
+                <label>اسم العروس <span class="req-star">*</span></label>
+                <input type="text" id="inpBride" class="form-control" value="سلمى" oninput="updatePreview()" placeholder="مثال: سلمى" required />
+              </div>
+              <div class="form-group">
+                <label>اسم العريس <span class="req-star">*</span></label>
+                <input type="text" id="inpGroom" class="form-control" value="أحمد" oninput="updatePreview()" placeholder="مثال: أحمد" required />
+              </div>
+              <div class="form-group">
+                <label>تاريخ المناسبة <span class="req-star">*</span></label>
+                <input type="date" id="inpDate" class="form-control" onchange="updatePreview()" required />
+              </div>
+              <div class="form-group">
+                <label>وقت الحفل <span class="req-star">*</span></label>
+                <input type="time" id="inpTime" class="form-control" value="20:00" onchange="updatePreview()" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>اسم القاعة / المكان <span class="req-star">*</span></label>
+                <input type="text" id="inpVenue" class="form-control" value="قاعة الماسة الملكية - القاهرة" oninput="updatePreview()" required />
+              </div>
+              <div class="form-group">
+                <label>واتساب استلام تأكيد الحضور (RSVP) <span class="opt-tag">(اختياري)</span></label>
+                <input type="tel" id="inpRsvpWhatsapp" class="form-control" placeholder="مثال: 010xxxxxxxx أو 2010xxxxxxxx" oninput="updatePreview()" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>رابط موقع القاعة على الخريطة <span class="opt-tag">(اختياري)</span></label>
+              <input type="url" id="inpMapUrl" class="form-control" placeholder="https://maps.google.com/..." oninput="updatePreview()" />
+            </div>
+
+            <div class="form-group">
+              <label>نص كلمة الدعوة <span class="opt-tag">(اختياري)</span></label>
+              <textarea id="inpGreeting" class="form-control" rows="2" oninput="updatePreview()">بكل الحب والسرور نتشرف بحضوركم ومشاركتنا أسعد لحظات العمر</textarea>
+            </div>
+          </div>
+
+          <div class="card-box" id="musicSectionBox">
+            <h3>3. الموسيقى الخلفية (الباقة الفاخرة) <span class="opt-tag">(اختياري)</span></h3>
+            <div class="form-group">
+              <label>اختاري موسيقى جاهزة أو ارفعي أغنية من عندك</label>
+              <select id="inpTrack" class="form-control" onchange="handleTrackSelect()">
+                <option value="none">بدون موسيقى</option>
+                <option value="classic_piano">مقطوعة بيانو رومانسية هادئة</option>
+                <option value="romantic_wedding">موسيقى زفاف رومانسية</option>
+                <option value="oriental_zaffah">نغمة رومانسية دافئة</option>
+                <option value="light_after_dark">مقطوعة حالمة هادئة</option>
+                <option value="my_light">نغمة نوري الرقيقة</option>
+                <option value="romantic_vibe">لحن رومانسي ناعم</option>
+                <option value="paulyudin_romance">موسيقى رومانسية شاعرية</option>
+                <option value="custom">رفع أغنية خاصة من جهازي (MP3)</option>
+              </select>
+            </div>
+            <div class="form-group" id="customAudioWrap" style="display:none;">
+              <label>ملف الصوت الخاص بكِ (MP3 / M4A — بحد أقصى 10 ميجا)</label>
+              <input type="file" id="inpAudioFile" class="form-control" accept="audio/mpeg,audio/mp4,audio/m4a,audio/aac,audio/ogg,audio/wav" onchange="handleCustomAudioChange()" />
+            </div>
+            <div id="studioAudioPreviewWrap" style="display:none; margin-top:10px; background:#faf7f2; padding:10px 12px; border-radius:10px; border:1px solid var(--border);">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">🎧 معاينة الصوت المختار:</div>
+              <audio id="studioAudioPlayer" controls style="width:100%; height:36px;"></audio>
+            </div>
+          </div>
+
+          <!-- Checkout Section -->
+          <div class="card-box" id="checkoutBox">
+            <h3>4. إتمام الطلب والدفع عبر فودافون كاش</h3>
+            <div class="voda-box">
+              <div class="voda-header">
+                <span class="voda-title">📱 الدفع عبر فودافون كاش فقط</span>
+                <span style="font-weight:800; color:#c90000;">المطلوب: <span id="checkoutPriceLabel">160</span> ج.م</span>
+              </div>
+              <p style="font-size:0.86rem; color:#333;">حوّلي قيمة الباقة على رقم فودافون كاش التالي ثم ارفعي صورة إيصال التحويل:</p>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="voda-number" id="vodaNumText">01095777342</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyText('01095777342', 'تم نسخ رقم فودافون كاش: 01095777342')">نسخ الرقم</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>رقم موبايلك للتواصل <span class="req-star">*</span></label>
+                <input type="tel" id="inpPhone" class="form-control" placeholder="010xxxxxxxx" required />
+              </div>
+              <div class="form-group">
+                <label>صورة إيصال تحويل فودافون كاش <span class="req-star">*</span></label>
+                <input type="file" id="inpReceipt" class="form-control" accept="image/*" required />
+              </div>
+            </div>
+
+            <button type="button" id="submitOrderBtn" class="btn btn-primary" style="width:100%; padding:13px; font-size:1rem;" onclick="submitInvitationOrder()">
+              إرسال الطلب والحصول على كود الدعوة ✨
+            </button>
+          </div>
+
+          <!-- Edit Mode Save Button -->
+          <div class="card-box" id="editSaveBox" style="display:none;">
+            <h3>حفظ التعديلات على دعوتك</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">أي تعديل بتحفظيه بيظهر فوراً للمعازيم على نفس رابط الدعوة.</p>
+            <button type="button" id="saveEditBtn" class="btn btn-success" style="width:100%; padding:12px;" onclick="saveBrideEdits()">
+              حفظ التعديلات الآن ✓
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Preview Column -->
+        <div class="preview-sticky">
+          <div style="text-align:center; margin-bottom:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetPreviewOverlay()">إعادة تشغيل حركة فتح الدعوة 🔄</button>
+          </div>
+          <div class="phone-frame">
+            <div id="livePreviewContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 3: GUEST INVITATION PAGE ==================== -->
+  <div id="view-guest" class="view">
+    <div class="guest-wrapper">
+      <div class="guest-card-container" id="guestCardContainer"></div>
+      <p style="margin-top:16px; font-size:0.8rem; color:#666;">
+        تم التصميم بواسطة <a href="?" style="font-weight:700; color:var(--primary-dark);">Lamsa Design</a>
+      </p>
+    </div>
+    <button id="guestMusicBtn" class="music-float-btn" style="display:none;" onclick="toggleGuestAudio()">🎵</button>
+    <audio id="guestAudioPlayer" loop></audio>
+  </div>
+
+  <!-- ==================== VIEW 4: ADMIN DASHBOARD ==================== -->
+  <div id="view-admin" class="view">
+    <section class="section">
+      <div class="card-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <h3 style="margin:0; border:none;">لوحة تحكم إدارة Lamsa Design</h3>
+          <button class="btn btn-outline btn-sm" onclick="loadAdminInvitations()">تحديث القائمة 🔄</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العروسين</th>
+                <th>الباقة</th>
+                <th>موبايل العروسة</th>
+                <th>إيصال فودافون كاش</th>
+                <th>كود الدعوة</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <tr><td colspan="7" style="text-align:center;">جاري تحميل الطلبات...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Order Success Modal -->
+  <div class="modal-backdrop" id="orderSuccessModal">
+    <div class="modal-box">
+      <h3 style="color:var(--success); margin-bottom:8px;">🎉 تم استلام طلبك بنجاح!</h3>
+      <p style="font-size:0.9rem; color:var(--muted);">احتفظي بكود الدعوة والرابط التاليين؛ بمجرد مراجعة تحويل فودافون كاش هتشتغل دعوتك فوراً:</p>
+      <div style="margin-top:12px;">
+        <label style="font-size:0.82rem; font-weight:700;">كود الدعوة (للتعديل ومتابعة الحضور):</label>
+        <div class="code-highlight" id="modalEditCode">LAMSA-0000</div>
+      </div>
+      <div>
+        <label style="font-size:0.82rem; font-weight:700;">رابط الدعوة للمعازيم:</label>
+        <input type="text" id="modalInviteLink" class="form-control" readonly style="font-size:0.8rem; direction:ltr;" />
+      </div>
+      <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+        <button class="btn btn-whatsapp" style="flex:1;" onclick="notifyAdminOnWhatsapp()">إرسال تأكيد الطلب على واتساب 💬</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="copyOrderDetails()">نسخ الكود والرابط 📋</button>
+        <button class="btn btn-outline" onclick="closeModal('orderSuccessModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bride Manage Modal -->
+  <div class="modal-backdrop" id="brideManageModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">إدارة الدعوة بكود الدعوة</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">أدخلي كود الدعوة لتعديل بيانات الدعوة أو مشاهدة قائمة تأكيد الحضور (RSVP).</p>
+      <div class="form-group">
+        <label>كود الدعوة <span class="req-star">*</span></label>
+        <input type="text" id="brideCodeInput" class="form-control" placeholder="LAMSA-XXXX" style="text-transform:uppercase; direction:ltr; text-align:center; font-weight:700;" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="verifyBrideCode()">دخول لوحة الدعوة</button>
+        <button class="btn btn-outline" onclick="closeModal('brideManageModal')">إلغاء</button>
+      </div>
+
+      <!-- Bride Dashboard Result -->
+      <div id="brideDashboardContent" style="display:none; margin-top:18px; border-top:1px solid var(--border); padding-top:16px;">
+        <h4 id="brideDashTitle" style="color:var(--primary-dark); margin-bottom:8px;"></h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn btn-primary btn-sm" onclick="startEditingBrideInvite()">تعديل بيانات الدعوة ✏️</button>
+          <button class="btn btn-outline btn-sm" id="copyBrideLinkBtn">نسخ رابط الدعوة 🔗</button>
+          <button class="btn btn-whatsapp btn-sm" id="shareBrideWhatsappBtn">مشاركة واتساب 💬</button>
+        </div>
+        <h4 style="font-size:0.95rem; margin-bottom:8px;">قائمة تأكيد الحضور (RSVP):</h4>
+        <div id="brideRsvpList" style="max-height:220px; overflow-y:auto; font-size:0.85rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">دخول إدارة Lamsa Design</h3>
+      <div class="form-group">
+        <label>كلمة مرور الإدارة</label>
+        <input type="password" id="adminPassInput" class="form-control" placeholder="••••••••" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="loginAdmin()">دخول</button>
+        <button class="btn btn-outline" onclick="closeModal('adminLoginModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" id="floatingWaBtn" class="wa-float-btn" onclick="contactAdminForCustomDesign('')" aria-label="تواصلي معنا على واتساب">
+    <span>💬</span>
+    <span>تواصلي واتساب</span>
+  </button>
+
+  <script>
+    // ==================== SUPABASE CONFIGURATION ====================
+    const SUPABASE_URL = 'https://omstbitkttkcwnaaotgc.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_TcePzXV7JKvbiFSvv4zQnw_F0DFKvAG';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const VODAFONE_NUMBER = '01095777342';
+    const WHATSAPP_NUMBER = '01060692738';
+    const ADMIN_PASS = 'lamsa2026';
+
+    // ==================== EXACT 26 TEMPLATES & ANIMATIONS (21 PREMIUM + 5 BASIC) ====================
+    const TEMPLATES = [
+      // 21 Premium Templates (160 EGP)
+      { id: 'tpl-1', name: 'Olive Grove', subAr: 'ظرف بختم الشجرة وطابع ريفي بالزيتون والشموع', tier: 'premium', motion: 'envelope_wax', sealColor: '#4f683c', sealIcon: '🌿', motionLabel: 'ظرف وختم شمعي', bg: 'linear-gradient(160deg, #f6f7f2 0%, #e4eadc 100%)', accent: '#4f683c', text: '#222d19' },
+      { id: 'tpl-2', name: 'Blush Swan', subAr: 'بحيرة بينك وبجعتين وكل حاجة بلمسة', tier: 'premium', motion: 'light_touch', sealColor: '#c76882', sealIcon: '🦢', motionLabel: 'لمسة تفاعلية', bg: 'linear-gradient(160deg, #fff6f8 0%, #f9e1e7 100%)', accent: '#a84a65', text: '#361620' },
+      { id: 'tpl-3', name: 'Sage Arch', subAr: 'كارت بيتفتح على مسرح بستاير', tier: 'premium', motion: 'curtain_doors', sealColor: '#3d634b', sealIcon: '🎭', motionLabel: 'مسرح بستاير', bg: 'linear-gradient(160deg, #f3f7f4 0%, #dce7df 100%)', accent: '#3d634b', text: '#192b20' },
+      { id: 'tpl-4', name: 'Golden Calla', subAr: 'أبواب كالا وختم دهبي', tier: 'premium', motion: 'curtain_doors', sealColor: '#b8892c', sealIcon: '⚜️', motionLabel: 'أبواب وختم ذهبي', bg: 'linear-gradient(160deg, #fdfaf2 0%, #f1e3c4 100%)', accent: '#9c7324', text: '#2e2007' },
+      { id: 'tpl-5', name: 'Azure Lake', subAr: 'بحيرة وتاريخ بيتكشف بالخدش', tier: 'premium', motion: 'scratch', sealColor: '#27648c', sealIcon: '🪄', motionLabel: 'كشط تفاعلي', bg: 'linear-gradient(160deg, #eef6fb 0%, #d2e7f5 100%)', accent: '#27648c', text: '#112c3d' },
+      { id: 'tpl-6', name: 'Ivory Lantern', subAr: 'ممر فوانيس وحكايتكم', tier: 'premium', motion: 'light_touch', sealColor: '#9e7240', sealIcon: '🏮', motionLabel: 'ممر فوانيس', bg: 'linear-gradient(160deg, #fbf8f3 0%, #efe4d2 100%)', accent: '#8c6239', text: '#2b1d10' },
+      { id: 'tpl-7', name: 'Terracotta Sunset', subAr: 'غروب دافي بألوان التراكوتا', tier: 'premium', motion: 'wax_seal', sealColor: '#a34729', sealIcon: '☀️', motionLabel: 'ختم تراكوتا', bg: 'linear-gradient(160deg, #fcf4ef 0%, #f2d5c4 100%)', accent: '#a34729', text: '#38150b' },
+      { id: 'tpl-8', name: 'Sage Meadow', subAr: 'كولاج صوركم على التلال', tier: 'premium', motion: 'envelope_wax', sealColor: '#486b43', sealIcon: '🍃', motionLabel: 'ظرف تفاعلي', bg: 'linear-gradient(160deg, #f4f8f3 0%, #dfeadc 100%)', accent: '#486b43', text: '#1c2e19' },
+      { id: 'tpl-9', name: 'Sage & Peony', subAr: 'ظرف بيوني بختم وردي', tier: 'premium', motion: 'envelope_wax', sealColor: '#b56584', sealIcon: '🌸', motionLabel: 'ظرف بختم وردي', bg: 'linear-gradient(160deg, #f9f5f7 0%, #eedde4 100%)', accent: '#8f4f6b', text: '#301722' },
+      { id: 'tpl-10', name: 'Burgundy Bloom', subAr: 'ختم عاجي على عنابي', tier: 'premium', motion: 'wax_seal', sealColor: '#d9c59a', sealIcon: '🤍', motionLabel: 'ختم عاجي', bg: 'linear-gradient(160deg, #47111e 0%, #6e1c30 100%)', accent: '#edd087', text: '#fff8f9', dark: true },
+      { id: 'tpl-11', name: 'Ivory Lace Royal', subAr: 'دانتيل عاجي ملكي', tier: 'premium', motion: 'curtain_doors', sealColor: '#9e7a3e', sealIcon: '👑', motionLabel: 'فتح ملكي', bg: 'linear-gradient(160deg, #ffffff 0%, #f5efe6 100%)', accent: '#9e7a3e', text: '#2b2114' },
+      { id: 'tpl-12', name: 'Pearl & Silk', subAr: 'لؤلؤ وحرير بقفل دهبي', tier: 'premium', motion: 'wax_seal', sealColor: '#c49b3b', sealIcon: '🔐', motionLabel: 'قفل ذهبي', bg: 'linear-gradient(160deg, #fdfcfa 0%, #f2ece1 100%)', accent: '#a6823b', text: '#292114' },
+      { id: 'tpl-13', name: 'Blue Hydrangea', subAr: 'هيدرانجيا زرقا وختم عاجي', tier: 'premium', motion: 'wax_seal', sealColor: '#4c76ad', sealIcon: '💠', motionLabel: 'ختم عاجي', bg: 'linear-gradient(160deg, #f2f6fc 0%, #d8e4f5 100%)', accent: '#365b8c', text: '#16273d' },
+      { id: 'tpl-14', name: 'The Unwritten Story', subAr: 'حكاية بتبدأ بلمسة نور', tier: 'premium', motion: 'light_touch', sealColor: '#d9b56c', sealIcon: '✨', motionLabel: 'لمسة نور', bg: 'linear-gradient(160deg, #1d1a17 0%, #332c25 100%)', accent: '#d9b56c', text: '#fdf9f2', dark: true },
+      { id: 'tpl-15', name: 'Blushing Garden', subAr: 'ظرف أخضر بختم وردي', tier: 'premium', motion: 'envelope_wax', sealColor: '#c26b82', sealIcon: '🌷', motionLabel: 'ظرف بختم وردي', bg: 'linear-gradient(160deg, #f4f8f4 0%, #fbe3e8 100%)', accent: '#a84b63', text: '#36161e' },
+      { id: 'tpl-16', name: 'Olive Lace', subAr: 'ظرف زيتوني بدانتيل', tier: 'premium', motion: 'envelope_wax', sealColor: '#4d6b3f', sealIcon: '🌿', motionLabel: 'ظرف زيتوني', bg: 'linear-gradient(160deg, #f6f9f4 0%, #e3ecde 100%)', accent: '#4d6b3f', text: '#203018' },
+      { id: 'tpl-17', name: 'Bordeaux', subAr: 'ورق عتيق على عنابي', tier: 'premium', motion: 'wax_seal', sealColor: '#802b3d', sealIcon: '🍷', motionLabel: 'ختم عنابي', bg: 'linear-gradient(160deg, #fcf5f6 0%, #f2dce0 100%)', accent: '#802b3d', text: '#300d15' },
+      { id: 'tpl-18', name: 'Golden Scroll', subAr: 'لفافة دهبي فخمة', tier: 'premium', motion: 'curtain_doors', sealColor: '#b38632', sealIcon: '📜', motionLabel: 'لفافة ذهبية', bg: 'linear-gradient(160deg, #fdfaf2 0%, #f2e5c7 100%)', accent: '#8c6223', text: '#2e210d' },
+      { id: 'tpl-19', name: 'Ivory Lily', subAr: 'ظرف عاجي بورد الليليوم', tier: 'premium', motion: 'envelope_wax', sealColor: '#5c7849', sealIcon: '🤍', motionLabel: 'ظرف بختم أخضر', bg: 'linear-gradient(160deg, #ffffff 0%, #f3eee6 100%)', accent: '#8c6d46', text: '#292014' },
+      { id: 'tpl-20', name: 'Lavender', subAr: 'ظرف لافندر رقيق', tier: 'premium', motion: 'envelope_wax', sealColor: '#7a5ba6', sealIcon: '💜', motionLabel: 'ظرف لافندر', bg: 'linear-gradient(160deg, #f8f5fc 0%, #e6dcf5 100%)', accent: '#6a4c93', text: '#2b1e3d' },
+      { id: 'tpl-21', name: 'Once Upon a Time', subAr: 'حكاية البجع على البحيرة', tier: 'premium', motion: 'light_touch', sealColor: '#396582', sealIcon: '🦢', motionLabel: 'حكاية تفاعلية', bg: 'linear-gradient(160deg, #f4f8fb 0%, #dce9f2 100%)', accent: '#396582', text: '#172b38' },
+
+      // 5 Basic Templates (120 EGP)
+      { id: 'tpl-22', name: 'Rose Gate', subAr: 'باب ورد وفوانيس', tier: 'basic', motion: 'curtain_doors', sealColor: '#a34359', sealIcon: '🌹', motionLabel: 'باب ورد', bg: 'linear-gradient(160deg, #fff6f7 0%, #fae1e5 100%)', accent: '#a34359', text: '#36131b' },
+      { id: 'tpl-23', name: 'Rose Palace', subAr: 'قصر الورد بختم أحمر', tier: 'basic', motion: 'wax_seal', sealColor: '#9e263b', sealIcon: '❤️', motionLabel: 'ختم أحمر', bg: 'linear-gradient(160deg, #fcf4f5 0%, #f5d8dd 100%)', accent: '#96384c', text: '#331018' },
+      { id: 'tpl-24', name: 'Rose Garden', subAr: 'حديقة ورد بختم أحمر', tier: 'basic', motion: 'wax_seal', sealColor: '#a1283e', sealIcon: '🌺', motionLabel: 'ختم أحمر', bg: 'linear-gradient(160deg, #fbf5f6 0%, #f0dce0 100%)', accent: '#8c3d50', text: '#2e1118' },
+      { id: 'tpl-25', name: 'Royal Velvet', subAr: 'قطيفة عنابي وختم دهبي', tier: 'basic', motion: 'wax_seal', sealColor: '#c49a3b', sealIcon: '👑', motionLabel: 'ختم ذهبي', bg: 'linear-gradient(160deg, #4a1220 0%, #6b1a2e 100%)', accent: '#e8c878', text: '#fff8f9', dark: true },
+      { id: 'tpl-26', name: 'Satin Bow', subAr: 'فيونكة ساتان وردي', tier: 'basic', motion: 'envelope_wax', sealColor: '#c46885', sealIcon: '🎀', motionLabel: 'فيونكة ساتان', bg: 'linear-gradient(160deg, #fff7f9 0%, #fce3ea 100%)', accent: '#a84c69', text: '#381520' }
+    ];
+
+    const PRESET_TRACKS = {
+      classic_piano: 'https://omstbitkttkcwnaaotgc.supabase.co/storage/v1/object/public/lamsa-assets/Preset_audio/atlasaudio-romantic-piano-636753.mp3',
+      romantic_wedding: 'https://omstbitkttkcwnaaotgc.supabase.co/storage/v1/object/public/lamsa-assets/Preset_audio/atlasaudio-romantic-wedding-640701.mp3',
+      oriental_zaffah: 'https://omstbitkttkcwnaaotgc.supabase.co/storage/v1/object/public/lamsa-assets/Preset_audio/andriig-romantic-romantics-music-632907.mp3',
+      light_after_dark: 'https://omstbitkttkcwnaaotgc.supabase.co/storage/v1/object/public/lamsa-assets/Preset_audio/audiofire_light-after-dark_original.mp3',
+      my_light: 'https://omstbitkttkcwnaaotgc.supabase.co/storage/v1/object/public/lamsa-assets/Preset_audio/audiofire_my-light_original.mp3',
+      romantic_vibe: 'https://omstbitkttkcwnaaotgc.supabase.co/storage/v1/object/public/lamsa-assets/Preset_audio/nastelbom-romantic-romantic-music-638599.mp3',
+      paulyudin_romance: 'https://omstbitkttkcwnaaotgc.supabase.co/storage/v1/object/public/lamsa-assets/Preset_audio/paulyudin-romantic-romantic-music-493488.mp3'
+    };
+
+    let currentFilter = 'all';
+    let currentEditingInvite = null;
+    let activeGuestInvite = null;
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      const future = new Date();
+      future.setDate(future.getDate() + 30);
+      document.getElementById('inpDate').value = future.toISOString().split('T')[0];
+
+      renderTemplatesGallery();
+      populateTemplateSelect();
+      restoreStudioDraft();
+      updatePreview();
+
+      const params = new URLSearchParams(window.location.search);
+      const inviteSlug = params.get('invite');
+      if (inviteSlug) {
+        loadPublicInvitation(inviteSlug);
+      }
+    });
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== GALLERY & TEMPLATE SELECTION ====================
+    function renderTemplatesGallery() {
+      const grid = document.getElementById('templatesGrid');
+      const filtered = TEMPLATES.filter(t => {
+        if (currentFilter === 'all') return true;
+        return t.tier === currentFilter;
+      });
+
+      grid.innerHTML = filtered.map(t => `
+        <div class="tpl-card">
+          <div class="tpl-thumb" style="background:${t.bg}; color:${t.text};">
+            <span class="tpl-tier-badge">${t.tier === 'premium' ? 'فاخر · 160 ج.م' : 'أساسي · 120 ج.م'}</span>
+            <div style="font-size:1.3rem; margin-bottom:4px;">${t.sealIcon}</div>
+            <div style="font-family:'Playfair Display','Aref Ruqaa',serif; font-size:1.32rem; font-weight:700; margin:2px 0;">${t.name}</div>
+            <div style="font-size:0.78rem; color:${t.accent}; font-weight:600; max-width:190px;">${t.subAr}</div>
+            <span class="tpl-motion-badge">✨ ${t.motionLabel}</span>
+          </div>
+          <div class="tpl-info">
+            <div>
+              <h4>${t.name}</h4>
+              <p>${t.subAr}</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="chooseTemplate('${t.id}')">جرّبي واطلبي</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterTemplates(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTemplatesGallery();
+    }
+
+    function selectTierAndGo(tier) {
+      currentEditingInvite = null;
+      resetStudioMode();
+      document.getElementById('inpTier').value = tier;
+      onTierChange();
+      switchView('studio');
+    }
+
+    function chooseTemplate(tplId) {
+      currentEditingInvite = null;
+      resetStudioMode();
+      const tpl = TEMPLATES.find(t => t.id === tplId);
+      if (tpl) {
+        document.getElementById('inpTier').value = tpl.tier;
+        onTierChange();
+        document.getElementById('inpTemplate').value = tplId;
+        updatePreview();
+      }
+      switchView('studio');
+    }
+
+    function populateTemplateSelect() {
+      const tier = document.getElementById('inpTier').value;
+      const sel = document.getElementById('inpTemplate');
+      const available = tier === 'premium' ? TEMPLATES : TEMPLATES.filter(t => t.tier === 'basic');
+      sel.innerHTML = available.map(t => `<option value="${t.id}">${t.name} — ${t.subAr}</option>`).join('');
+    }
+
+    function onTierChange() {
+      const tier = document.getElementById('inpTier').value;
+      const price = tier === 'premium' ? 160 : 120;
+      document.getElementById('checkoutPriceLabel').textContent = price;
+      document.getElementById('musicSectionBox').style.display = tier === 'premium' ? 'block' : 'none';
+      if (tier === 'basic') document.getElementById('inpTrack').value = 'none';
+      populateTemplateSelect();
+      updatePreview();
+    }
+
+    let customAudioObjectUrl = null;
+
+    function validateCustomAudioFile(file) {
+      if (!file) return true;
+      const maxBytes = 10 * 1024 * 1024; // 10 MB
+      const allowedTypes = ['audio/mpeg', 'audio/mp3', 'audio/mp4', 'audio/m4a', 'audio/x-m4a', 'audio/aac', 'audio/ogg', 'audio/wav'];
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const allowedExts = ['mp3', 'm4a', 'aac', 'ogg', 'wav'];
+
+      if (!allowedTypes.includes(file.type) && !allowedExts.includes(ext)) {
+        alert('صيغة ملف الصوت غير مدعومة، يُرجى اختيار ملف MP3 أو M4A أو WAV.');
+        return false;
+      }
+      if (file.size > maxBytes) {
+        alert('حجم ملف الصوت أكبر من 10 ميجا، يُرجى اختيار ملف أصغر.');
+        return false;
+      }
+      return true;
+    }
+
+    function updateStudioAudioPreview(srcUrl) {
+      const wrap = document.getElementById('studioAudioPreviewWrap');
+      const player = document.getElementById('studioAudioPlayer');
+      if (!wrap || !player) return;
+      if (srcUrl) {
+        player.src = srcUrl;
+        wrap.style.display = 'block';
+      } else {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+        wrap.style.display = 'none';
+      }
+    }
+
+    function handleCustomAudioChange() {
+      const input = document.getElementById('inpAudioFile');
+      const file = input.files[0];
+      if (!file) {
+        if (customAudioObjectUrl) {
+          URL.revokeObjectURL(customAudioObjectUrl);
+          customAudioObjectUrl = null;
+        }
+        updateStudioAudioPreview('');
+        return;
+      }
+      if (!validateCustomAudioFile(file)) {
+        input.value = '';
+        updateStudioAudioPreview('');
+        return;
+      }
+      if (customAudioObjectUrl) {
+        URL.revokeObjectURL(customAudioObjectUrl);
+      }
+      customAudioObjectUrl = URL.createObjectURL(file);
+      updateStudioAudioPreview(customAudioObjectUrl);
+    }
+
+    function handleTrackSelect() {
+      const val = document.getElementById('inpTrack').value;
+      document.getElementById('customAudioWrap').style.display = val === 'custom' ? 'block' : 'none';
+      if (val === 'custom') {
+        handleCustomAudioChange();
+      } else if (PRESET_TRACKS[val]) {
+        updateStudioAudioPreview(PRESET_TRACKS[val]);
+      } else {
+        updateStudioAudioPreview('');
+      }
+    }
+
+    // ==================== INVITATION RENDERER (PREVIEW & GUEST) ====================
+    function buildInvitationHTML(data, isGuestMode = false) {
+      const tpl = TEMPLATES.find(t => t.id === data.template_id) || TEMPLATES[0];
+      const formattedDate = formatArabicDate(data.event_date);
+      const formattedTime = formatArabicTime(data.event_time);
+      const invitationWord = data.invitation_word || `يسعدنا دعوتكم لحضور ${data.event_type}`;
+
+      let overlayHTML = '';
+      if (tpl.motion === 'envelope_wax') {
+        overlayHTML = `
+          <div class="motion-overlay" id="motionOverlay" style="background:${tpl.bg}; color:${tpl.text}; border: 4px double ${tpl.accent};">
+            <div class="envelope-flap" style="background:${tpl.accent};"></div>
+            <div style="font-size:0.9rem; opacity:0.88;">${escapeHtml(invitationWord)}</div>
+            <h3 style="font-family:'Aref Ruqaa',serif; font-size:1.95rem; margin:8px 0;">${escapeHtml(data.bride)} & ${escapeHtml(data.groom)}</h3>
+            <div class="wax-seal" style="background:radial-gradient(circle at 30% 30%, ${tpl.sealColor}, #1e1610);" onclick="openMotionOverlay()">${tpl.sealIcon}</div>
+            <p style="font-size:0.82rem; opacity:0.85;">اضغط على الختم لفتح الظرف</p>
+          </div>
+        `;
+      } else if (tpl.motion === 'wax_seal') {
+        overlayHTML = `
+          <div class="motion-overlay" id="motionOverlay" style="background:${tpl.bg}; color:${tpl.text};">
+            <div style="font-size:0.9rem; opacity:0.88;">${escapeHtml(invitationWord)}</div>
+            <h3 style="font-family:'Aref Ruqaa',serif; font-size:1.95rem; margin:8px 0;">${escapeHtml(data.bride)} & ${escapeHtml(data.groom)}</h3>
+            <div class="wax-seal" style="background:radial-gradient(circle at 30% 30%, ${tpl.sealColor}, #241911);" onclick="openMotionOverlay()">افتح</div>
+            <p style="font-size:0.82rem; opacity:0.85;">اضغط على الختم الشمعي لفتح الدعوة</p>
+          </div>
+        `;
+      } else if (tpl.motion === 'curtain_doors') {
+        overlayHTML = `
+          <div class="motion-overlay" id="motionOverlay" style="background:transparent; color:${tpl.text};">
+            <div class="door-left" style="background:${tpl.bg};"></div>
+            <div class="door-right" style="background:${tpl.bg};"></div>
+            <div style="font-size:2.1rem; margin-bottom:6px;">${tpl.sealIcon}</div>
+            <div style="font-family:'Amiri',serif; font-size:1.1rem; color:${tpl.accent};">${escapeHtml(invitationWord)}</div>
+            <h3 style="font-family:'Aref Ruqaa',serif; font-size:1.95rem; margin:10px 0;">${escapeHtml(data.bride)} & ${escapeHtml(data.groom)}</h3>
+            <button type="button" class="btn btn-gold" onclick="openMotionOverlay()">افتح الدعوة ✨</button>
+          </div>
+        `;
+      } else if (tpl.motion === 'light_touch') {
+        overlayHTML = `
+          <div class="motion-overlay" id="motionOverlay" style="background:${tpl.bg}; color:${tpl.text};">
+            <div style="font-size:0.9rem; opacity:0.88;">${escapeHtml(invitationWord)}</div>
+            <h3 style="font-family:'Aref Ruqaa',serif; font-size:1.95rem; margin:8px 0;">${escapeHtml(data.bride)} & ${escapeHtml(data.groom)}</h3>
+            <div class="light-orb" onclick="openMotionOverlay()">
+              <span style="font-size:1.8rem;">${tpl.sealIcon}</span>
+            </div>
+            <p style="font-size:0.82rem; opacity:0.85;">المس لبدء الحكاية</p>
+          </div>
+        `;
+      } else if (tpl.motion === 'scratch') {
+        overlayHTML = `
+          <div class="motion-overlay" id="motionOverlay" style="background:${tpl.bg}; color:${tpl.text};">
+            <div style="font-size:0.95rem; opacity:0.9;">${escapeHtml(invitationWord)}</div>
+            <h3 style="font-family:'Aref Ruqaa',serif; font-size:1.95rem; margin:8px 0;">${escapeHtml(data.bride)} & ${escapeHtml(data.groom)}</h3>
+            <div class="scratch-foil" onclick="openMotionOverlay()">🪄 اكشط هنا لكشف الموعد والدعوة</div>
+          </div>
+        `;
+      }
+
+      const rsvpSection = isGuestMode ? `
+        <div class="invite-details-box" style="margin-top:16px; text-align:right;">
+          <h4 style="font-size:0.95rem; color:${tpl.accent}; margin-bottom:8px; text-align:center;">تأكيد الحضور (RSVP)</h4>
+          <form onsubmit="submitGuestRsvp(event)">
+            <div style="margin-bottom:8px;">
+              <input type="text" id="rsvpGuestName" class="form-control" placeholder="الاسم الكريم *" required style="padding:8px; font-size:0.85rem;" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+              <select id="rsvpStatus" class="form-control" style="padding:8px; font-size:0.85rem;">
+                <option value="attending">سأحضر بكل سرور ✓</option>
+                <option value="maybe">ربما أحضر</option>
+                <option value="declined">أعتذر عن الحضور</option>
+              </select>
+              <input type="number" id="rsvpCount" class="form-control" min="1" max="15" value="1" placeholder="عدد الأفراد" style="padding:8px; font-size:0.85rem;" />
+            </div>
+            <div style="margin-bottom:8px;">
+              <input type="text" id="rsvpNote" class="form-control" placeholder="ملاحظة أو تهنئة للعروسين (اختياري)" style="padding:8px; font-size:0.85rem;" />
+            </div>
+            <button type="submit" id="rsvpSubmitBtn" class="btn btn-primary" style="width:100%; background:${tpl.accent};">تسجيل تأكيد الحضور</button>
+            ${data.rsvp_whatsapp ? `
+              <button type="button" class="btn btn-whatsapp" style="width:100%; margin-top:7px;" onclick="sendRsvpToWhatsapp()">
+                إرسال التأكيد على واتساب 💬
+              </button>
+            ` : ''}
+          </form>
+          <div id="rsvpSuccessMsg" style="display:none; text-align:center; color:var(--success); font-weight:700; font-size:0.88rem; margin-top:8px;">
+            تم تسجيل ردك بنجاح، شكراً لمشاركتكم فرحتنا! 🤍
+          </div>
+        </div>
+      ` : `
+        <div class="invite-details-box" style="margin-top:10px; text-align:center;">
+          <div style="font-size:0.78rem; color:#555; margin-bottom:8px;">
+            التصميم: <strong>${escapeHtml(tpl.name)}</strong> (${tpl.tier === 'premium' ? 'فاخر · 160 ج.م' : 'أساسي · 120 ج.م'})
+          </div>
+          <button type="button" class="btn btn-whatsapp btn-sm" style="width:100%;" onclick="sendSelectedTemplateToWhatsapp('${escapeHtml(tpl.id)}')">
+            ابعتي لنا علشان نساعدك في تصميم «${escapeHtml(tpl.name)}» 💬
+          </button>
+        </div>
+      `;
+
+      return `
+        <div class="invite-stage" style="background:${tpl.bg}; color:${tpl.text};">
+          ${overlayHTML}
+          <div>
+            <div class="invite-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="invite-subtitle" style="color:${tpl.accent}; font-weight:700;">${escapeHtml(invitationWord)}</div>
+            <div class="invite-names" style="color:${tpl.accent};">
+              ${escapeHtml(data.bride)}
+              <span class="invite-amp">&</span>
+              ${escapeHtml(data.groom)}
+            </div>
+            ${data.greeting ? `<p class="invite-greeting">${escapeHtml(data.greeting)}</p>` : ''}
+          </div>
+
+          <div>
+            <div class="invite-details-box">
+              <div class="invite-detail-row">🎉 ${escapeHtml(data.event_type)}</div>
+              <div class="invite-detail-row">📅 ${formattedDate}</div>
+              <div class="invite-detail-row">⏰ الساعة ${formattedTime}</div>
+              <div class="invite-detail-row">📍 ${escapeHtml(data.venue)}</div>
+              ${data.map_url ? `<a href="${escapeHtml(data.map_url)}" target="_blank" class="btn btn-sm" style="margin-top:8px; background:${tpl.accent}; color:#fff;">عرض الموقع على الخريطة 🗺️</a>` : ''}
+            </div>
+
+            <div class="countdown-grid" id="countdownBox">
+              <div class="cd-item"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">يوم</span></div>
+              <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">ساعة</span></div>
+              <div class="cd-item"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">دقيقة</span></div>
+              <div class="cd-item"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">ثانية</span></div>
+            </div>
+            <div id="cdStatusNote" style="font-size:0.78rem; font-weight:700; margin-bottom:8px; min-height:18px;"></div>
+
+            ${rsvpSection}
+          </div>
+        </div>
+      `;
+    }
+
+    function updatePreview() {
+      const data = getStudioFormData();
+      const tpl = TEMPLATES.find(t => t.id === data.template_id) || TEMPLATES[0];
+      const nameEl = document.getElementById('selectedDesignLabel');
+      const badgeEl = document.getElementById('selectedDesignBadge');
+      const waBtn = document.getElementById('btnSendSelectedDesignWa');
+      if (nameEl) nameEl.textContent = `${tpl.name} (${tpl.subAr})`;
+      if (badgeEl) badgeEl.textContent = tpl.tier === 'premium' ? 'فاخر · 160 ج.م' : 'أساسي · 120 ج.م';
+      if (waBtn) waBtn.textContent = `ابعتي لنا علشان نساعدك في «${tpl.name}» 💬`;
+
+      if (!currentEditingInvite) {
+        saveStudioDraft();
+      }
+      document.getElementById('livePreviewContainer').innerHTML = buildInvitationHTML(data, false);
+      startCountdown(data.event_date, data.event_time);
+    }
+
+    function focusStudioDetails() {
+      const brideInp = document.getElementById('inpBride');
+      if (brideInp) {
+        brideInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => brideInp.focus(), 350);
+      }
+    }
+
+    function sendSelectedTemplateToWhatsapp(templateIdOverride) {
+      const formData = getStudioFormData();
+      const tpl = TEMPLATES.find(t => t.id === (templateIdOverride || formData.template_id)) || TEMPLATES[0];
+      const pkgText = tpl.tier === 'premium' ? 'فاخر · 160 ج.م' : 'أساسي · 120 ج.م';
+
+      let cleanAdminPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+      if (cleanAdminPhone.startsWith('01') && cleanAdminPhone.length === 11) {
+        cleanAdminPhone = '2' + cleanAdminPhone;
+      }
+
+      const text = `أهلاً Lamsa Design 🤍
+أريد مساعدتك في تصميم دعوتي، وأنا اخترت التصميم ده:
+• اسم التصميم: ${tpl.name} (${tpl.subAr})
+• الباقة: ${pkgText}
+• نوع المناسبة: ${formData.event_type || '-'}
+• اسم العروسين: ${formData.bride || ''} & ${formData.groom || ''}
+• التاريخ والوقت: ${formData.event_date || '-'} — ${formData.event_time || '-'}
+• القاعة / المكان: ${formData.venue || '-'}`;
+
+      window.open(`https://wa.me/${cleanAdminPhone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function saveStudioDraft() {
+      try {
+        const draft = {
+          tier: document.getElementById('inpTier').value,
+          template_id: document.getElementById('inpTemplate').value,
+          event_type: document.getElementById('inpEventType').value,
+          invitation_word: document.getElementById('inpInvitationWord').value,
+          bride: document.getElementById('inpBride').value,
+          groom: document.getElementById('inpGroom').value,
+          event_date: document.getElementById('inpDate').value,
+          event_time: document.getElementById('inpTime').value,
+          venue: document.getElementById('inpVenue').value,
+          rsvp_whatsapp: document.getElementById('inpRsvpWhatsapp').value,
+          map_url: document.getElementById('inpMapUrl').value,
+          greeting: document.getElementById('inpGreeting').value,
+          track: document.getElementById('inpTrack').value,
+          phone: document.getElementById('inpPhone').value
+        };
+        localStorage.setItem('lamsa_studio_draft', JSON.stringify(draft));
+      } catch (e) {}
+    }
+
+    function restoreStudioDraft() {
+      try {
+        const raw = localStorage.getItem('lamsa_studio_draft');
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.tier) {
+          document.getElementById('inpTier').value = d.tier;
+          onTierChange();
+        }
+        if (d.template_id) document.getElementById('inpTemplate').value = d.template_id;
+        if (d.event_type) document.getElementById('inpEventType').value = d.event_type;
+        if (d.invitation_word !== undefined) document.getElementById('inpInvitationWord').value = d.invitation_word;
+        if (d.bride !== undefined) document.getElementById('inpBride').value = d.bride;
+        if (d.groom !== undefined) document.getElementById('inpGroom').value = d.groom;
+        if (d.event_date) document.getElementById('inpDate').value = d.event_date;
+        if (d.event_time) document.getElementById('inpTime').value = d.event_time;
+        if (d.venue !== undefined) document.getElementById('inpVenue').value = d.venue;
+        if (d.rsvp_whatsapp !== undefined) document.getElementById('inpRsvpWhatsapp').value = d.rsvp_whatsapp;
+        if (d.map_url !== undefined) document.getElementById('inpMapUrl').value = d.map_url;
+        if (d.greeting !== undefined) document.getElementById('inpGreeting').value = d.greeting;
+        if (d.track) {
+          document.getElementById('inpTrack').value = d.track;
+          handleTrackSelect();
+        }
+        if (d.phone) document.getElementById('inpPhone').value = d.phone;
+      } catch (e) {}
+    }
+
+    function getStudioFormData() {
+      const tier = document.getElementById('inpTier').value;
+      return {
+        tier,
+        price: tier === 'premium' ? 160 : 120,
+        template_id: document.getElementById('inpTemplate').value,
+        event_type: document.getElementById('inpEventType').value,
+        invitation_word: document.getElementById('inpInvitationWord').value.trim(),
+        bride: document.getElementById('inpBride').value.trim() || 'العروس',
+        groom: document.getElementById('inpGroom').value.trim() || 'العريس',
+        event_date: document.getElementById('inpDate').value,
+        event_time: document.getElementById('inpTime').value,
+        venue: document.getElementById('inpVenue').value.trim() || 'قاعة الاحتفالات',
+        rsvp_whatsapp: document.getElementById('inpRsvpWhatsapp').value.trim(),
+        map_url: document.getElementById('inpMapUrl').value.trim(),
+        greeting: document.getElementById('inpGreeting').value.trim(),
+        track: document.getElementById('inpTrack').value
+      };
+    }
+
+    function openMotionOverlay() {
+      const ov = document.getElementById('motionOverlay');
+      if (ov) ov.classList.add('opened');
+      const player = document.getElementById('guestAudioPlayer');
+      if (player && player.src) {
+        player.play().catch(() => {});
+        const btn = document.getElementById('guestMusicBtn');
+        if (btn) btn.textContent = '🔊';
+      }
+    }
+
+    function resetPreviewOverlay() {
+      const ov = document.getElementById('motionOverlay');
+      if (ov) ov.classList.remove('opened');
+    }
+
+    // ==================== FILE UPLOAD & ORDER SUBMISSION ====================
+    async function uploadFileToSupabase(file, folder) {
+      const ext = file.name.split('.').pop();
+      const fileName = `${folder}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
+      const { data, error } = await sb.storage.from('lamsa-assets').upload(fileName, file);
+      if (error) throw error;
+      const { data: pubData } = sb.storage.from('lamsa-assets').getPublicUrl(fileName);
+      return pubData.publicUrl;
+    }
+
+    async function submitInvitationOrder() {
+      const formData = getStudioFormData();
+      const phone = document.getElementById('inpPhone').value.trim();
+      const receiptFile = document.getElementById('inpReceipt').files[0];
+
+      if (!document.getElementById('inpBride').value.trim() || !document.getElementById('inpGroom').value.trim()) {
+        alert('اسم العروس واسم العريس مطلوبان.');
+        return;
+      }
+      if (!formData.event_date || !formData.venue) {
+        alert('تاريخ المناسبة واسم القاعة مطلوبان.');
+        return;
+      }
+      if (!phone) {
+        alert('من فضلك أدخلي رقم موبايلك للتواصل.');
+        return;
+      }
+      if (!receiptFile) {
+        alert('من فضلك ارفعي صورة إيصال تحويل فودافون كاش.');
+        return;
+      }
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري رفع الإيصال وحفظ الدعوة... ⏳';
+
+      try {
+        const receiptUrl = await uploadFileToSupabase(receiptFile, 'receipts');
+
+        let audioUrl = '';
+        if (formData.tier === 'premium') {
+          if (formData.track === 'custom') {
+            const audioFile = document.getElementById('inpAudioFile').files[0];
+            if (audioFile) {
+              if (!validateCustomAudioFile(audioFile)) {
+                btn.disabled = false;
+                btn.textContent = 'إرسال الطلب والحصول على كود الدعوة ✨';
+                return;
+              }
+              audioUrl = await uploadFileToSupabase(audioFile, 'audio');
+            }
+          } else if (PRESET_TRACKS[formData.track]) {
+            audioUrl = PRESET_TRACKS[formData.track];
+          }
+        }
+
+        const slug = `${slugify(formData.bride)}-${slugify(formData.groom)}-${Math.floor(1000 + Math.random() * 9000)}-${Math.random().toString(36).substring(2, 6)}`;
+        const editCode = `LAMSA-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        const dbPayload = {
+          slug,
+          edit_code: editCode,
+          template_id: formData.template_id,
+          tier: formData.tier,
+          price: formData.price,
+          bride: formData.bride,
+          groom: formData.groom,
+          event_type: formData.event_type,
+          event_date: formData.event_date,
+          event_time: formData.event_time,
+          venue: formData.venue,
+          map_url: formData.map_url,
+          greeting: JSON.stringify({
+            word: formData.invitation_word,
+            text: formData.greeting,
+            wa: formData.rsvp_whatsapp
+          }),
+          track: formData.track,
+          audio_url: audioUrl,
+          customer_phone: phone,
+          receipt_url: receiptUrl,
+          is_active: false
+        };
+
+        const { error } = await sb.from('invitations').insert([dbPayload]);
+        if (error) throw error;
+
+        try { localStorage.removeItem('lamsa_studio_draft'); } catch (e) {}
+        const inviteLink = `${window.location.origin}${window.location.pathname}?invite=${slug}`;
+        document.getElementById('modalEditCode').textContent = editCode;
+        document.getElementById('modalInviteLink').value = inviteLink;
+        document.getElementById('orderSuccessModal').classList.add('active');
+      } catch (err) {
+        console.error(err);
+        alert('حدث خطأ أثناء إرسال الطلب: ' + (err.message || 'تأكدي من اتصال الإنترنت'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال الطلب والحصول على كود الدعوة ✨';
+      }
+    }
+
+    function unpackInvitationRow(row) {
+      let parsed = { word: '', text: row.greeting || '', wa: '' };
+      try {
+        if (row.greeting && row.greeting.trim().startsWith('{')) {
+          const obj = JSON.parse(row.greeting);
+          parsed = {
+            word: obj.word || '',
+            text: obj.text || '',
+            wa: obj.wa || ''
+          };
+        }
+      } catch (e) {}
+      return {
+        ...row,
+        invitation_word: parsed.word,
+        greeting: parsed.text,
+        rsvp_whatsapp: parsed.wa
+      };
+    }
+
+    function copyOrderDetails() {
+      const code = document.getElementById('modalEditCode').textContent;
+      const link = document.getElementById('modalInviteLink').value;
+      const msg = `طلب دعوة Lamsa Design
+• كود الدعوة: ${code}
+• رابط الدعوة: ${link}`;
+      copyText(msg, 'تم نسخ الكود والرابط بنجاح! احتفظي بهما.');
+    }
+
+    function notifyAdminOnWhatsapp() {
+      const code = document.getElementById('modalEditCode').textContent.trim();
+      const link = document.getElementById('modalInviteLink').value.trim();
+      const formData = getStudioFormData();
+      const phone = document.getElementById('inpPhone').value.trim();
+
+      let cleanAdminPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+      if (cleanAdminPhone.startsWith('01') && cleanAdminPhone.length === 11) {
+        cleanAdminPhone = '2' + cleanAdminPhone;
+      }
+
+      const text = `طلب تفعيل دعوة جديدة — Lamsa Design
+• العروسين: ${formData.bride} & ${formData.groom}
+• الباقة: ${formData.tier === 'premium' ? 'فاخر (160 ج.م)' : 'أساسي (120 ج.م)'}
+• موبايل العميلة: ${phone || '-'}
+• كود الدعوة: ${code}
+• رابط الدعوة: ${link}
+(سأرسل صورة إيصال فودافون كاش الآن)`;
+
+      window.open(`https://wa.me/${cleanAdminPhone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // ==================== PUBLIC GUEST VIEW & RSVP ====================
+    async function loadPublicInvitation(slug) {
+      document.getElementById('mainNavbar').style.display = 'none';
+      const floatWa = document.getElementById('floatingWaBtn');
+      if (floatWa) floatWa.style.display = 'none';
+      switchView('guest');
+      const container = document.getElementById('guestCardContainer');
+      container.innerHTML = '<div style="padding:50px; text-align:center;">جاري تحميل الدعوة... ✨</div>';
+
+      const { data, error } = await sb.from('invitations').select('*').eq('slug', slug).single();
+
+      if (error || !data) {
+        container.innerHTML = '<div style="padding:50px; text-align:center;">عذراً، رابط الدعوة غير صحيح.</div>';
+        return;
+      }
+
+      if (!data.is_active) {
+        container.innerHTML = `
+          <div style="padding:45px 24px; text-align:center;">
+            <h3 style="color:var(--primary-dark); margin-bottom:10px;">⏳ الدعوة قيد التفعيل</h3>
+            <p style="font-size:0.92rem; color:var(--muted);">جاري مراجعة بيانات الحجز من إدارة Lamsa Design، وستعمل الدعوة خلال دقائق.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const unpacked = unpackInvitationRow(data);
+      activeGuestInvite = unpacked;
+      container.innerHTML = buildInvitationHTML(unpacked, true);
+      startCountdown(unpacked.event_date, unpacked.event_time);
+
+      if (unpacked.audio_url) {
+        const player = document.getElementById('guestAudioPlayer');
+        const btn = document.getElementById('guestMusicBtn');
+        player.src = unpacked.audio_url;
+        btn.style.display = 'block';
+        btn.textContent = '🔇';
+      }
+    }
+
+    function toggleGuestAudio() {
+      const player = document.getElementById('guestAudioPlayer');
+      const btn = document.getElementById('guestMusicBtn');
+      if (player.paused) {
+        player.play();
+        btn.textContent = '🔊';
+      } else {
+        player.pause();
+        btn.textContent = '🔇';
+      }
+    }
+
+    async function submitGuestRsvp(e) {
+      e.preventDefault();
+      if (!activeGuestInvite) return;
+
+      const btn = document.getElementById('rsvpSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري التسجيل...';
+
+      const payload = {
+        invitation_slug: activeGuestInvite.slug,
+        guest_name: document.getElementById('rsvpGuestName').value.trim(),
+        status: document.getElementById('rsvpStatus').value,
+        guests_count: parseInt(document.getElementById('rsvpCount').value || '1', 10),
+        note: document.getElementById('rsvpNote').value.trim()
+      };
+
+      const { error } = await sb.from('rsvp_responses').insert([payload]);
+      if (error) {
+        alert('حدث خطأ أثناء تسجيل الرد، حاول مرة أخرى.');
+        btn.disabled = false;
+        btn.textContent = 'تسجيل تأكيد الحضور';
+      } else {
+        e.target.style.display = 'none';
+        document.getElementById('rsvpSuccessMsg').style.display = 'block';
+      }
+    }
+
+    function sendRsvpToWhatsapp() {
+      if (!activeGuestInvite || !activeGuestInvite.rsvp_whatsapp) return;
+      const guestName = document.getElementById('rsvpGuestName').value.trim() || 'ضيف';
+      const statusVal = document.getElementById('rsvpStatus').value;
+      const statusText = statusVal === 'attending' ? 'سأحضر بكل سرور ✓' : (statusVal === 'maybe' ? 'ربما أحضر' : 'أعتذر عن الحضور');
+      const count = document.getElementById('rsvpCount').value || '1';
+      const note = document.getElementById('rsvpNote').value.trim();
+
+      let cleanPhone = activeGuestInvite.rsvp_whatsapp.replace(/\D/g, '');
+      if (cleanPhone.startsWith('01') && cleanPhone.length === 11) {
+        cleanPhone = '2' + cleanPhone;
+      }
+      if (cleanPhone.length < 10) {
+        alert('رقم واتساب تأكيد الحضور المسجل في الدعوة غير مكتمل، يُرجى مراجعته مع العروسين.');
+        return;
+      }
+
+      const text = `تأكيد حضور دعوة (${activeGuestInvite.bride} & ${activeGuestInvite.groom})
+• الاسم: ${guestName}
+• الرد: ${statusText}
+• عدد الأفراد: ${count}${note ? `
+• ملاحظة: ${note}` : ''}`;
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // ==================== BRIDE CODE PORTAL & EDITING ====================
+    function openBrideManageModal() {
+      document.getElementById('brideDashboardContent').style.display = 'none';
+      document.getElementById('brideManageModal').classList.add('active');
+    }
+
+    async function verifyBrideCode() {
+      const code = document.getElementById('brideCodeInput').value.trim().toUpperCase();
+      if (!code) return;
+
+      const { data, error } = await sb.from('invitations').select('*').eq('edit_code', code).single();
+      if (error || !data) {
+        alert('كود الدعوة غير صحيح، تأكدي من كتابته بشكل سليم.');
+        return;
+      }
+
+      const unpacked = unpackInvitationRow(data);
+      currentEditingInvite = unpacked;
+      document.getElementById('brideDashTitle').textContent = `دعوة ${unpacked.bride} & ${unpacked.groom} (${unpacked.is_active ? 'مفعّلة ✓' : 'قيد المراجعة ⏳'})`;
+      const link = `${window.location.origin}${window.location.pathname}?invite=${unpacked.slug}`;
+      document.getElementById('copyBrideLinkBtn').onclick = () => copyText(link, 'تم نسخ رابط الدعوة للمعازيم!');
+      document.getElementById('shareBrideWhatsappBtn').onclick = () => {
+        const shareText = `يسعدنا دعوتكم لمشاركتنا فرحتنا (${unpacked.bride} & ${unpacked.groom}) 🤍\nشاهدي الدعوة من هنا:\n${link}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+      };
+
+      const { data: rsvps } = await sb.from('rsvp_responses').select('*').eq('invitation_slug', unpacked.slug).order('created_at', { ascending: false });
+      const listEl = document.getElementById('brideRsvpList');
+
+      if (!rsvps || rsvps.length === 0) {
+        listEl.innerHTML = '<p style="color:var(--muted);">لم يسجل أي مدعو حضوره بعد.</p>';
+      } else {
+        const totalAttending = rsvps.filter(r => r.status === 'attending').reduce((sum, r) => sum + (r.guests_count || 1), 0);
+        listEl.innerHTML = `
+          <div style="background:#e3f5ea; padding:8px; border-radius:8px; margin-bottom:8px; font-weight:700; color:var(--success);">
+            إجمالي المؤكدين للحضور: ${totalAttending} فرد
+          </div>
+          ${rsvps.map(r => `
+            <div style="border-bottom:1px solid var(--border); padding:6px 0;">
+              <strong>${escapeHtml(r.guest_name)}</strong> —
+              <span style="color:${r.status === 'attending' ? 'var(--success)' : 'var(--danger)'};">
+                ${r.status === 'attending' ? `سيحضر (${r.guests_count} أفراد)` : (r.status === 'maybe' ? `ربما (${r.guests_count})` : 'اعتذر')}
+              </span>
+              ${r.note ? `<div style="color:var(--muted); font-size:0.8rem;">"${escapeHtml(r.note)}"</div>` : ''}
+            </div>
+          `).join('')}
+        `;
+      }
+
+      document.getElementById('brideDashboardContent').style.display = 'block';
+    }
+
+    function startEditingBrideInvite() {
+      if (!currentEditingInvite) return;
+      closeModal('brideManageModal');
+
+      document.getElementById('inpTier').value = currentEditingInvite.tier;
+      onTierChange();
+      document.getElementById('inpTemplate').value = currentEditingInvite.template_id;
+      document.getElementById('inpEventType').value = currentEditingInvite.event_type;
+      document.getElementById('inpInvitationWord').value = currentEditingInvite.invitation_word || '';
+      document.getElementById('inpBride').value = currentEditingInvite.bride;
+      document.getElementById('inpGroom').value = currentEditingInvite.groom;
+      document.getElementById('inpDate').value = currentEditingInvite.event_date;
+      document.getElementById('inpTime').value = currentEditingInvite.event_time;
+      document.getElementById('inpVenue').value = currentEditingInvite.venue;
+      document.getElementById('inpRsvpWhatsapp').value = currentEditingInvite.rsvp_whatsapp || '';
+      document.getElementById('inpMapUrl').value = currentEditingInvite.map_url || '';
+      document.getElementById('inpGreeting').value = currentEditingInvite.greeting || '';
+      document.getElementById('inpTrack').value = currentEditingInvite.track || 'none';
+      handleTrackSelect();
+
+      document.getElementById('studioTitle').textContent = `تعديل دعوة ${currentEditingInvite.bride} & ${currentEditingInvite.groom}`;
+      document.getElementById('checkoutBox').style.display = 'none';
+      document.getElementById('editSaveBox').style.display = 'block';
+      document.getElementById('inpTier').disabled = true;
+
+      updatePreview();
+      switchView('studio');
+    }
+
+    async function saveBrideEdits() {
+      if (!currentEditingInvite) return;
+      const btn = document.getElementById('saveEditBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري حفظ التعديلات...';
+
+      try {
+        const formData = getStudioFormData();
+        let audioUrl = currentEditingInvite.audio_url || '';
+
+        if (currentEditingInvite.tier === 'premium') {
+          if (formData.track === 'custom') {
+            const audioFile = document.getElementById('inpAudioFile').files[0];
+            if (audioFile) {
+              if (!validateCustomAudioFile(audioFile)) {
+                btn.disabled = false;
+                btn.textContent = 'حفظ التعديلات الآن ✓';
+                return;
+              }
+              audioUrl = await uploadFileToSupabase(audioFile, 'audio');
+            }
+          } else if (PRESET_TRACKS[formData.track]) {
+            audioUrl = PRESET_TRACKS[formData.track];
+          } else if (formData.track === 'none') {
+            audioUrl = '';
+          }
+        }
+
+        const { error } = await sb.from('invitations').update({
+          template_id: formData.template_id,
+          event_type: formData.event_type,
+          bride: formData.bride,
+          groom: formData.groom,
+          event_date: formData.event_date,
+          event_time: formData.event_time,
+          venue: formData.venue,
+          map_url: formData.map_url,
+          greeting: JSON.stringify({
+            word: formData.invitation_word,
+            text: formData.greeting,
+            wa: formData.rsvp_whatsapp
+          }),
+          track: formData.track,
+          audio_url: audioUrl
+        }).eq('id', currentEditingInvite.id);
+
+        if (error) throw error;
+        alert('تم حفظ التعديلات بنجاح! ✨');
+      } catch (err) {
+        alert('حدث خطأ أثناء الحفظ: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'حفظ التعديلات الآن ✓';
+      }
+    }
+
+    function resetStudioMode() {
+      document.getElementById('studioTitle').textContent = 'استوديو تصميم الدعوة';
+      document.getElementById('checkoutBox').style.display = 'block';
+      document.getElementById('editSaveBox').style.display = 'none';
+      document.getElementById('inpTier').disabled = false;
+    }
+
+    // ==================== ADMIN DASHBOARD ====================
+    function openAdminModal() {
+      document.getElementById('adminLoginModal').classList.add('active');
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById('adminPassInput').value;
+      if (pass === ADMIN_PASS) {
+        closeModal('adminLoginModal');
+        switchView('admin');
+        loadAdminInvitations();
+      } else {
+        alert('كلمة المرور غير صحيحة.');
+      }
+    }
+
+    async function loadAdminInvitations() {
+      const tbody = document.getElementById('adminTableBody');
+      const { data, error } = await sb.from('invitations').select('*').order('created_at', { ascending: false });
+
+      if (error || !data) {
+        tbody.innerHTML = '<tr><td colspan="7">خطأ في تحميل البيانات</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.map(inv => {
+        const link = `${window.location.origin}${window.location.pathname}?invite=${inv.slug}`;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(inv.bride)} & ${escapeHtml(inv.groom)}</strong><br><small>${inv.event_date}</small></td>
+            <td>${inv.tier === 'premium' ? 'فاخر (160 ج.م)' : 'أساسي (120 ج.م)'}</td>
+            <td>${escapeHtml(inv.customer_phone || '-')}</td>
+            <td>${inv.receipt_url ? `<a href="${inv.receipt_url}" target="_blank" class="btn btn-outline btn-sm">عرض الإيصال 🧾</a>` : '-'}</td>
+            <td><code>${inv.edit_code}</code></td>
+            <td>
+              <span class="status-pill ${inv.is_active ? 'status-active' : 'status-pending'}">
+                ${inv.is_active ? 'مفعّلة' : 'بانتظار التأكيد'}
+              </span>
+            </td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${!inv.is_active
+                ? `<button class="btn btn-success btn-sm" onclick="toggleInviteStatus('${inv.id}', true)">تفعيل الدعوة ✓</button>`
+                : `<button class="btn btn-outline btn-sm" onclick="toggleInviteStatus('${inv.id}', false)">إيقاف</button>`
+              }
+              <button class="btn btn-primary btn-sm" data-bride="${escapeHtml(inv.bride)}" data-link="${escapeHtml(link)}" data-code="${escapeHtml(inv.edit_code)}" onclick="copyActivationMessage(this.dataset.bride, this.dataset.link, this.dataset.code)">نسخ رسالة التفعيل 📋</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function toggleInviteStatus(id, status) {
+      const { error } = await sb.from('invitations').update({ is_active: status }).eq('id', id);
+      if (error) {
+        alert('حدث خطأ أثناء تحديث الحالة.');
+      } else {
+        loadAdminInvitations();
+      }
+    }
+
+    function copyActivationMessage(bride, link, code) {
+      const msg = `ألف مبروك يا ${bride} 🤍 تم تفعيل دعوتكم بنجاح من Lamsa Design!
+
+• لينك الدعوة للمعازيم:
+${link}
+
+• كود الدعوة للتعديل ومتابعة الحضور:
+${code}`;
+      copyText(msg, 'تم نسخ رسالة التفعيل الجاهزة!');
+    }
+
+    function contactAdminForCustomDesign(packageLabel) {
+      let cleanAdminPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+      if (cleanAdminPhone.startsWith('01') && cleanAdminPhone.length === 11) {
+        cleanAdminPhone = '2' + cleanAdminPhone;
+      }
+      const pkgText = packageLabel ? ` (${packageLabel})` : '';
+      const text = `أهلاً Lamsa Design 🤍
+حابة أطلب تنفيذ دعوة إلكترونية جاهزة من طرفكم${pkgText}، ودي بيانات المناسبة:
+• نوع المناسبة: 
+• اسم العروسين: 
+• التاريخ والوقت: 
+• اسم القاعة / المكان: 
+• اسم التصميم المطلوب: `;
+      window.open(`https://wa.me/${cleanAdminPhone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // ==================== HELPERS ====================
+    let countdownInterval = null;
+    function startCountdown(dateStr, timeStr) {
+      if (countdownInterval) clearInterval(countdownInterval);
+      if (!dateStr) return;
+
+      const target = new Date(`${dateStr}T${timeStr || '20:00'}:00`).getTime();
+      const tick = () => {
+        const now = Date.now();
+        const rawDiff = target - now;
+        const diff = Math.max(0, rawDiff);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const dEl = document.getElementById('cdDays');
+        if (!dEl) return;
+        dEl.textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+        const noteEl = document.getElementById('cdStatusNote');
+        if (noteEl) {
+          if (rawDiff <= 0) {
+            noteEl.textContent = '✨ ألف مبروك للعروسين، نتمنى لكم حياة سعيدة!';
+          } else if (rawDiff <= 86400000) {
+            noteEl.textContent = '🎉 اليوم هو الموعد المنتظر، نورتونا!';
+          } else {
+            noteEl.textContent = '';
+          }
+        }
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    function formatArabicDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function formatArabicTime(timeStr) {
+      if (!timeStr) return '8:00 مساءً';
+      const [h, m] = timeStr.split(':').map(Number);
+      const period = h >= 12 ? 'مساءً' : 'صباحاً';
+      const hour12 = h % 12 || 12;
+      return `${hour12}:${String(m).padStart(2, '0')} ${period}`;
+    }
+
+    function slugify(str) {
+      return str.trim().replace(/\s+/g, '-').replace(/[^؀-ۿa-zA-Z0-9-]/g, '') || 'invite';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function copyText(text, successMsg) {
+      navigator.clipboard.writeText(text).then(() => alert(successMsg)).catch(() => prompt('انسخي النص التالي:', text));
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+  </script>
+</body>
+</html>
